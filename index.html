@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carbon Footprint Tracker - Measure Today, Sustain Tomorrow</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Sleek, premium, AI-powered carbon footprint tracker. Real-time calculations, dynamic analysis dashboard, and custom sustainability tips.">
+  <meta name="keywords" content="carbon footprint, emissions tracker, green living, AI sustainability, environment dashboard">
+  <meta property="og:title" content="Carbon Footprint Tracker - AI Sustainability Advisor">
+  <meta property="og:description" content="Calculate and minimize your footprint with intelligent, automated recommendations.">
+  <meta property="og:type" content="website">
+
+  <!-- TailWind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              light: '#22C55E',
+              dark: '#166534',
+              sky: '#0EA5E9',
+              teal: '#14B8A6',
+              bgdark: '#0F172A',
+              carddark: '#1E293B',
+              accent: '#34D399'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Poppins', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.08)',
+            'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.37)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Premium custom styling and animation overrides */
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    /* Elegant glassmorphism classes */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+    }
+    .dark .glass-panel {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    /* Animated background elements */
+    .animated-leaf {
+      animation: floatLeaf 8s ease-in-out infinite alternate;
+    }
+    @keyframes floatLeaf {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-20px) rotate(15deg); }
+    }
+    
+    /* Range input premium appearance */
+    input[type="range"]::-webkit-slider-thumb {
+      background: #22C55E;
+      border: 2px solid white;
+      border-radius: 9999px;
+      height: 20px;
+      width: 20px;
+      appearance: none;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      transition: all 0.2s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: #166534;
+      transform: scale(1.15);
+    }
+
+    /* Custom Scrollbar for modern dashboards */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .dark ::-webkit-scrollbar-track {
+      background: #0F172A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 10px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-brand-bgdark dark:text-slate-100 font-sans leading-relaxed">
+
+  <!-- NOTIFICATION CONTAINER FOR CUSTOM ALERTS -->
+  <div id="notification-center" class="fixed top-24 right-6 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 w-full glass-panel transition-all duration-300 border-b border-slate-100 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-light to-brand-teal flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+          <i class="fa-solid fa-leaf text-xl"></i>
+        </div>
+        <div>
+          <span class="text-xl font-bold font-display tracking-tight bg-gradient-to-r from-brand-light to-brand-teal bg-clip-text text-transparent">EcoSphere</span>
+          <span class="block text-[10px] tracking-wider text-slate-400 font-medium uppercase">Carbon Intelligence</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide">
+        <a href="#home" class="text-brand-light hover:text-emerald-600 transition-colors">Home</a>
+        <a href="#about" class="text-slate-600 hover:text-brand-light dark:text-slate-300 dark:hover:text-brand-light transition-colors">Why Track</a>
+        <a href="#features" class="text-slate-600 hover:text-brand-light dark:text-slate-300 dark:hover:text-brand-light transition-colors">Features</a>
+        <a href="#workspace" class="text-slate-600 hover:text-brand-light dark:text-slate-300 dark:hover:text-brand-light transition-colors">Dashboard</a>
+        <a href="#chatbot" class="text-slate-600 hover:text-brand-light dark:text-slate-300 dark:hover:text-brand-light transition-colors">AI Advisor</a>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="flex items-center space-x-4">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-slate-500 dark:text-slate-400 hover:text-brand-light hover:border-brand-light transition-all" aria-label="Toggle Theme">
+          <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+        </button>
+
+        <!-- CTA -->
+        <a href="#workspace" class="hidden sm:inline-flex items-center px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-brand-light to-emerald-600 rounded-xl hover:from-emerald-600 hover:to-brand-dark transition-all duration-300 shadow-md shadow-emerald-500/10">
+          Launch Workspace <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-bars-staggered text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-nav" class="hidden md:hidden glass-panel border-t border-slate-100 dark:border-slate-800 px-4 py-6 space-y-4 shadow-xl">
+      <a href="#home" class="block font-semibold text-brand-light">Home</a>
+      <a href="#about" class="block font-semibold text-slate-600 dark:text-slate-300">Why Track</a>
+      <a href="#features" class="block font-semibold text-slate-600 dark:text-slate-300">Features</a>
+      <a href="#workspace" class="block font-semibold text-slate-600 dark:text-slate-300">Dashboard</a>
+      <a href="#chatbot" class="block font-semibold text-slate-600 dark:text-slate-300">AI Advisor</a>
+      <a href="#workspace" class="block w-full text-center py-3 bg-brand-light text-white font-bold rounded-xl">Calculate Footprint</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative min-h-[90vh] flex items-center overflow-hidden py-12">
+    <!-- Visual Gradient & Orbs -->
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-emerald-50/50 to-slate-50 dark:from-slate-900 dark:to-brand-bgdark"></div>
+    <div class="absolute top-1/4 -left-32 w-96 h-96 bg-brand-light/20 dark:bg-brand-light/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-brand-sky/20 dark:bg-brand-sky/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Hero Copy -->
+      <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+        <div class="inline-flex items-center space-x-2 bg-emerald-100/80 dark:bg-emerald-950/50 border border-emerald-200/50 dark:border-emerald-800/30 px-3.5 py-1.5 rounded-full">
+          <span class="flex h-2 w-2 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-widest font-display">New: AI Copilot V2.5</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+          <span class="block text-slate-900 dark:text-white">Carbon Footprint Tracker</span>
+          <span class="block bg-gradient-to-r from-brand-light via-brand-teal to-brand-sky bg-clip-text text-transparent mt-2 font-display">
+            "Measure Today, Sustain Tomorrow."
+          </span>
+        </h1>
+
+        <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0">
+          Track, Analyze, and Reduce Your Environmental Impact with AI-Powered Insights. Monitor energy consumption, water usage, waste generation, and transportation emissions while receiving intelligent sustainability recommendations.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+          <a href="#workspace" class="px-8 py-4 text-base font-bold text-white bg-gradient-to-r from-brand-light to-emerald-600 rounded-2xl hover:from-emerald-600 hover:to-brand-dark transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center">
+            <i class="fa-solid fa-calculator mr-2.5"></i> Get Started
+          </a>
+          <a href="#about" class="px-8 py-4 text-base font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800/60 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all border border-slate-200 dark:border-slate-700 flex items-center justify-center">
+            Learn More
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual (Interactive Interactive Panel representation) -->
+      <div class="lg:col-span-5 relative flex justify-center items-center">
+        <!-- CSS Rotating Leaves / Decorative items -->
+        <div class="absolute -top-10 -right-6 text-brand-light/30 text-5xl animated-leaf" style="animation-delay: 0.2s;">
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+        <div class="absolute -bottom-8 -left-8 text-brand-teal/20 text-7xl animated-leaf" style="animation-delay: 1.5s;">
+          <i class="fa-solid fa-seedling"></i>
+        </div>
+
+        <!-- Simulated Dashboard Frame -->
+        <div class="w-full max-w-sm sm:max-w-md p-6 glass-panel rounded-3xl border border-slate-200/50 dark:border-slate-700/50 shadow-2xl relative overflow-hidden group">
+          <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-light via-brand-teal to-brand-sky"></div>
+          
+          <div class="flex items-center justify-between mb-6">
+            <span class="text-xs font-bold text-slate-400 dark:text-slate-500 tracking-wider uppercase">Live Activity Simulator</span>
+            <div class="flex space-x-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Simulated Score -->
+            <div class="bg-emerald-50/50 dark:bg-slate-800/50 rounded-2xl p-4 border border-emerald-100/50 dark:border-slate-700 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Eco Index Score</span>
+                <span id="hero-live-score" class="block text-3xl font-extrabold text-brand-light font-display mt-0.5">82 / 100</span>
+              </div>
+              <div class="h-12 w-12 bg-emerald-100 dark:bg-emerald-950/80 rounded-xl flex items-center justify-center text-brand-light">
+                <i class="fa-solid fa-award text-2xl"></i>
+              </div>
+            </div>
+
+            <!-- Simulated Visual Metric -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-slate-600 dark:text-slate-400">Atmospheric Footprint</span>
+                <span class="text-slate-800 dark:text-slate-200">240 kg CO₂e / mo</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-brand-light to-brand-teal h-2.5 rounded-full" style="width: 32%"></div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs text-slate-500 dark:text-slate-400">
+              <span>Next Prediction Trend:</span>
+              <span class="text-brand-light font-semibold flex items-center">
+                <i class="fa-solid fa-caret-down mr-1"></i> -8.4% (Decreasing)
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE METRIC STATS STRIP -->
+  <section class="border-y border-slate-200 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 py-12 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div>
+          <span class="block text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white font-display" id="count-households">0</span>
+          <span class="block text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium">Households Tracked</span>
+        </div>
+        <div>
+          <span class="block text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white font-display" id="count-water">0</span>
+          <span class="block text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium">Liters Water Saved</span>
+        </div>
+        <div>
+          <span class="block text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white font-display" id="count-compliance">0</span>
+          <span class="block text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium">Waste Compliance Rate</span>
+        </div>
+        <div>
+          <span class="block text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white font-display" id="count-emissions">0</span>
+          <span class="block text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium">Emission Reduction</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT TRACKING SECTION -->
+  <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
+      <span class="text-xs font-bold text-brand-light tracking-widest uppercase font-display block">The Environmental Crisis</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Why Carbon Footprint Tracking Matters</h2>
+      <p class="text-slate-600 dark:text-slate-400">
+        Every click, drive, shower, and discarded container adds up. Monitoring personal emissions gives us the insight needed to combat climate change, establish sustainable daily habits, and optimize our environmental footprints.
+      </p>
+    </div>
+
+    <!-- Interactive Infographic Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Infographic Card 1 -->
+      <div class="p-8 rounded-3xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
+        <div class="w-14 h-14 bg-rose-100 dark:bg-rose-950/50 text-rose-500 dark:text-rose-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
+          <i class="fa-solid fa-temperature-arrow-up"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Combat Climate Change</h3>
+        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+          The global temperature is rising at record-breaking speeds. By localizing your carbon emissions, you discover practical pathways to halt global warming starting from your home.
+        </p>
+      </div>
+
+      <!-- Infographic Card 2 -->
+      <div class="p-8 rounded-3xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
+        <div class="w-14 h-14 bg-brand-light/20 text-brand-light rounded-2xl flex items-center justify-center text-2xl mb-6">
+          <i class="fa-solid fa-recycle"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Empower Sustainable Living</h3>
+        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+          Sustainable living is more than avoiding plastic bags. It requires systematic adjustments in home energy efficiencies, water habits, and everyday travel routines.
+        </p>
+      </div>
+
+      <!-- Infographic Card 3 -->
+      <div class="p-8 rounded-3xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
+        <div class="w-14 h-14 bg-brand-sky/20 text-brand-sky rounded-2xl flex items-center justify-center text-2xl mb-6">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Smart Monitoring Systems</h3>
+        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+          Traditional data collection can be difficult to interpret. We translate complex consumption metrics into an actionable, real-time index optimized by simulated advisor technology.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES HIGHLIGHT SECTION -->
+  <section id="features" class="py-24 bg-slate-100 dark:bg-slate-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
+        <span class="text-xs font-bold text-brand-light tracking-widest uppercase font-display block">Key Capabilities</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Comprehensive Ecological Modules</h2>
+        <p class="text-slate-600 dark:text-slate-400">
+          We break down carbon analysis into four high-impact verticals. Track energy, optimize hydration/waste, and adjust physical commutes instantly.
+        </p>
+      </div>
+
+      <!-- Features Premium Glass Card Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Energy Insights -->
+        <div class="p-8 glass-panel rounded-3xl shadow-sm border border-slate-200/60 dark:border-slate-700/60 flex items-start space-x-6">
+          <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/50 text-amber-500 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">⚡ Energy Consumption Insights</h3>
+            <ul class="space-y-1 text-sm text-slate-500 dark:text-slate-400 list-disc list-inside">
+              <li>Track Monthly electricity consumption in kWh</li>
+              <li>Real-time calculations of power grid emissions</li>
+              <li>Calculates Energy Efficiency scores dynamically</li>
+              <li>Smarter power consumption mitigations</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Water Monitoring -->
+        <div class="p-8 glass-panel rounded-3xl shadow-sm border border-slate-200/60 dark:border-slate-700/60 flex items-start space-x-6">
+          <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-brand-sky/20 text-brand-sky flex items-center justify-center text-xl">
+            <i class="fa-solid fa-droplet"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">💧 Water Usage Monitoring</h3>
+            <ul class="space-y-1 text-sm text-slate-500 dark:text-slate-400 list-disc list-inside">
+              <li>Review Daily consumption levels in Liters</li>
+              <li>Provides localized Water Efficiency indexes</li>
+              <li>Simulates leak detection and prevention advice</li>
+              <li>Actionable greywater conservation practices</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Waste Management -->
+        <div class="p-8 glass-panel rounded-3xl shadow-sm border border-slate-200/60 dark:border-slate-700/60 flex items-start space-x-6">
+          <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-brand-teal/20 text-brand-teal flex items-center justify-center text-xl">
+            <i class="fa-solid fa-trash-can"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">♻ Waste Management Tracking</h3>
+            <ul class="space-y-1 text-sm text-slate-500 dark:text-slate-400 list-disc list-inside">
+              <li>Measure solid waste generated weekly</li>
+              <li>Automated analysis of packaging recycle rates</li>
+              <li>Evaluates organic compost & landfill compliance</li>
+              <li>Actionable tips on reducing waste generation</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Transportation commute -->
+        <div class="p-8 glass-panel rounded-3xl shadow-sm border border-slate-200/60 dark:border-slate-700/60 flex items-start space-x-6">
+          <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/50 text-brand-light flex items-center justify-center text-xl">
+            <i class="fa-solid fa-car-side"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">🚗 Transportation Analysis</h3>
+            <ul class="space-y-1 text-sm text-slate-500 dark:text-slate-400 list-disc list-inside">
+              <li>Log Daily vehicular travel distance in kilometers</li>
+              <li>Calculates tailpipe greenhouse gas emissions</li>
+              <li>Compares vehicle models & eco-friendly options</li>
+              <li>Offers carpooling and alternative commute solutions</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WORKSPACE SECTION -->
+  <section id="workspace" class="py-24 relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
+      <span class="text-xs font-bold text-brand-light tracking-widest uppercase font-display block">The Live Workspace</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Environmental Control Center</h2>
+      <p class="text-slate-600 dark:text-slate-400">
+        Enter your real-world consumption figures below. Watch the carbon calculation updates, AI trends, simulations, and charts adjust instantly in real-time.
+      </p>
+    </div>
+
+    <!-- Dashboard Main Grid layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- LEFT MODULE: INPUT INTERFACE & SIMULATOR (5 COLS) -->
+      <div class="lg:col-span-5 space-y-8">
+        
+        <!-- Smart Calculator Panel -->
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg space-y-6 relative">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div class="flex items-center space-x-3">
+              <span class="p-2 bg-brand-light/20 text-brand-light rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-sliders text-lg"></i>
+              </span>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Calculator Inputs</h3>
+            </div>
+            <button onclick="resetCalculator()" class="text-xs font-bold text-rose-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 px-2.5 py-1.5 rounded-lg transition-colors">
+              <i class="fa-solid fa-arrow-rotate-left mr-1"></i> Reset inputs
+            </button>
+          </div>
+
+          <!-- Energy Input -->
+          <div class="space-y-3">
+            <div class="flex justify-between items-center text-sm font-semibold">
+              <label for="input-energy" class="text-slate-700 dark:text-slate-300">⚡ Monthly Electricity</label>
+              <span class="text-brand-light font-bold" id="label-energy">250 kWh</span>
+            </div>
+            <input type="range" id="input-energy" min="0" max="1000" value="250" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+            <span class="block text-[11px] text-slate-400 dark:text-slate-500">Includes household cooling, major appliances, lighting.</span>
+          </div>
+
+          <!-- Water Input -->
+          <div class="space-y-3">
+            <div class="flex justify-between items-center text-sm font-semibold">
+              <label for="input-water" class="text-slate-700 dark:text-slate-300">💧 Daily Water Usage</label>
+              <span class="text-brand-sky font-bold" id="label-water">150 Liters</span>
+            </div>
+            <input type="range" id="input-water" min="0" max="600" value="150" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+            <span class="block text-[11px] text-slate-400 dark:text-slate-500">Includes bathing, kitchen use, cleaning, and gardening.</span>
+          </div>
+
+          <!-- Waste Input -->
+          <div class="space-y-3">
+            <div class="flex justify-between items-center text-sm font-semibold">
+              <label for="input-waste" class="text-slate-700 dark:text-slate-300">♻ Weekly Waste Produced</label>
+              <span class="text-brand-teal font-bold" id="label-waste">15 kg</span>
+            </div>
+            <input type="range" id="input-waste" min="0" max="100" value="15" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+            <span class="block text-[11px] text-slate-400 dark:text-slate-500">Household trash before recycling and sorting.</span>
+          </div>
+
+          <!-- Transportation Input -->
+          <div class="space-y-3">
+            <div class="flex justify-between items-center text-sm font-semibold">
+              <label for="input-transport" class="text-slate-700 dark:text-slate-300">🚗 Daily Commute Distance</label>
+              <span class="text-brand-light font-bold" id="label-transport">35 km</span>
+            </div>
+            <input type="range" id="input-transport" min="0" max="200" value="35" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+            <span class="block text-[11px] text-slate-400 dark:text-slate-500">Distance traveled using gasoline/diesel combustion vehicles.</span>
+          </div>
+
+          <!-- Action Log Trigger -->
+          <button onclick="logCalculatedScore()" class="w-full py-4 text-center bg-brand-light hover:bg-emerald-600 transition-colors text-white font-bold rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/10">
+            <i class="fa-solid fa-floppy-disk mr-2"></i> Log Current Calculation to History
+          </button>
+        </div>
+
+        <!-- WHAT-IF SIMULATION TOOL -->
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg space-y-6 relative bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50">
+          <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <span class="p-2 bg-brand-sky/20 text-brand-sky rounded-xl flex items-center justify-center">
+              <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+            </span>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">What-If Simulation Tool</h3>
+              <p class="text-xs text-slate-400 dark:text-slate-500">Test reduction scenarios instantly</p>
+            </div>
+          </div>
+
+          <!-- Simulators grid -->
+          <div class="space-y-5">
+            <!-- Energy Sim -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-slate-600 dark:text-slate-400">Reduce Energy Usage</span>
+                <span class="text-brand-light" id="label-sim-energy">0%</span>
+              </div>
+              <input type="range" id="sim-energy" min="0" max="100" value="0" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+            </div>
+
+            <!-- Water Sim -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-slate-600 dark:text-slate-400">Reduce Water Usage</span>
+                <span class="text-brand-sky" id="label-sim-water">0%</span>
+              </div>
+              <input type="range" id="sim-water" min="0" max="100" value="0" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+            </div>
+
+            <!-- Waste Sim -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-slate-600 dark:text-slate-400">Reduce Waste Generation</span>
+                <span class="text-brand-teal" id="label-sim-waste">0%</span>
+              </div>
+              <input type="range" id="sim-waste" min="0" max="100" value="0" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+            </div>
+
+            <!-- Transportation Sim -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-slate-600 dark:text-slate-400">Reduce Travel Emissions</span>
+                <span class="text-brand-light" id="label-sim-transport">0%</span>
+              </div>
+              <input type="range" id="sim-transport" min="0" max="100" value="0" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+            </div>
+          </div>
+
+          <!-- Simulation Live Output Overlay -->
+          <div class="p-4 bg-slate-100 dark:bg-slate-900/50 rounded-2xl border border-slate-200/50 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-600 dark:text-slate-400 font-semibold">Simulated Footprint:</span>
+              <span class="text-brand-light font-extrabold" id="simulated-footprint">0 kg CO₂e / mo</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-600 dark:text-slate-400 font-semibold">Predicted Score Upgrade:</span>
+              <span class="text-brand-sky font-extrabold" id="simulated-score-delta">No improvement yet</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT MODULE: INTERACTIVE DASHBOARD VISUALS (7 COLS) -->
+      <div class="lg:col-span-7 space-y-8">
+        
+        <!-- Score Circle and Basic Status Block -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg relative">
+          
+          <!-- Score Circle Left column (5 cols) -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center space-y-3">
+            <span class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Sustainability Rating</span>
+            
+            <div class="relative w-40 h-40 flex items-center justify-center">
+              <!-- Radial Progress Indicator Svg -->
+              <svg class="absolute top-0 left-0 w-full h-full transform -rotate-90">
+                <circle cx="80" cy="80" r="70" class="text-slate-200 dark:text-slate-800" stroke-width="12" stroke="currentColor" fill="transparent"/>
+                <circle id="radial-score-bar" cx="80" cy="80" r="70" class="text-brand-light transition-all duration-500" stroke-width="12" stroke-linecap="round" stroke="currentColor" fill="transparent" stroke-dasharray="440" stroke-dashoffset="440"/>
+              </svg>
+              <div class="text-center z-10">
+                <span id="score-text-number" class="text-4xl font-extrabold text-slate-900 dark:text-white font-display">0</span>
+                <span class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mt-0.5">/ 100</span>
+              </div>
+            </div>
+
+            <div class="px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-white bg-slate-400" id="badge-rating-pill">
+              Uncalculated
+            </div>
+          </div>
+
+          <!-- Quick Metrics right column (7 cols) -->
+          <div class="md:col-span-7 space-y-5 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-800 pt-6 md:pt-0 md:pl-8">
+            <div class="space-y-1">
+              <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold block">Total Monthly Footprint</span>
+              <span id="score-total-footprint" class="text-3xl font-extrabold text-slate-900 dark:text-white font-display">0 kg CO₂e</span>
+            </div>
+
+            <!-- Highest Impact Detector -->
+            <div id="highest-impact-banner" class="p-4 bg-amber-500/10 rounded-2xl border border-amber-500/20 flex items-start space-x-3">
+              <div class="text-amber-500 text-lg mt-0.5"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div class="space-y-1">
+                <span class="block text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Highest Carbon Impact Source</span>
+                <span id="highest-impact-label" class="block text-sm font-bold text-slate-800 dark:text-slate-200">Processing calculations...</span>
+                <p id="highest-impact-reco" class="text-xs text-slate-500 dark:text-slate-400 leading-normal">Our algorithms are analyzing your details.</p>
+              </div>
+            </div>
+
+            <!-- AI Future Emission Prediction -->
+            <div class="p-4 bg-brand-sky/10 rounded-2xl border border-brand-sky/20 flex items-start space-x-3">
+              <div class="text-brand-sky text-lg mt-0.5"><i class="fa-solid fa-brain"></i></div>
+              <div class="space-y-1">
+                <span class="block text-xs font-bold text-brand-sky dark:text-sky-300 uppercase tracking-wider">AI Future Prediction Trend</span>
+                <div class="flex items-center space-x-2">
+                  <span id="prediction-trend-label" class="text-sm font-bold text-slate-800 dark:text-slate-200">Calculating...</span>
+                  <span id="prediction-trend-badge" class="px-2 py-0.5 rounded text-[10px] font-bold text-white uppercase bg-slate-500">Wait</span>
+                </div>
+                <p id="prediction-trend-reco" class="text-xs text-slate-500 dark:text-slate-400 leading-normal">Optimizing projections for your next calendar cycle.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Environmental Impact Chart -->
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div class="flex items-center space-x-3">
+              <span class="p-2 bg-brand-light/20 text-brand-light rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-chart-pie text-lg"></i>
+              </span>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Emissions Allocation (kg CO₂e)</h3>
+            </div>
+          </div>
+
+          <!-- Dynamic Chart Container -->
+          <div class="relative min-h-[300px] w-full flex items-center justify-center">
+            <canvas id="emission-breakdown-chart" class="w-full max-h-[320px]"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AI SUSTAINABILITY ADVISOR: ANALYSIS CARDS -->
+  <section class="py-24 bg-slate-100 dark:bg-slate-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <span class="text-xs font-bold text-brand-light tracking-widest uppercase font-display block">AI Recommendation Engine</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Personalized Green Recommendations</h2>
+        <p class="text-slate-600 dark:text-slate-400">
+          The AI system analyzes your active footprint factors and offers responsive real-time analysis cards with tailored, actionable improvements.
+        </p>
+      </div>
+
+      <!-- Real-Time Analysis Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Energy Card -->
+        <div id="card-energy-analysis" class="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="p-2 bg-amber-100 dark:bg-amber-950/40 text-amber-500 rounded-xl"><i class="fa-solid fa-bolt"></i></span>
+              <span id="badge-energy-analysis" class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-slate-200">Analyzing</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider block">Energy Efficiency</span>
+              <span id="val-energy-emissions" class="text-lg font-extrabold text-slate-800 dark:text-slate-100">0 kg CO₂</span>
+            </div>
+            <p id="reco-energy" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Let's calculate to view personalized power recommendations.</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-700/60 mt-4 flex justify-between items-center text-[11px] font-semibold text-brand-light">
+            <span>Potential Reduction:</span>
+            <span id="reco-energy-savings">--</span>
+          </div>
+        </div>
+
+        <!-- Water Card -->
+        <div id="card-water-analysis" class="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="p-2 bg-brand-sky/20 text-brand-sky rounded-xl"><i class="fa-solid fa-droplet"></i></span>
+              <span id="badge-water-analysis" class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-slate-200">Analyzing</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider block">Water footprint</span>
+              <span id="val-water-emissions" class="text-lg font-extrabold text-slate-800 dark:text-slate-100">0 kg CO₂</span>
+            </div>
+            <p id="reco-water" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Analyzing your regular municipal water utilization profiles.</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-700/60 mt-4 flex justify-between items-center text-[11px] font-semibold text-brand-light">
+            <span>Potential Reduction:</span>
+            <span id="reco-water-savings">--</span>
+          </div>
+        </div>
+
+        <!-- Waste Card -->
+        <div id="card-waste-analysis" class="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="p-2 bg-brand-teal/20 text-brand-teal rounded-xl"><i class="fa-solid fa-trash-can"></i></span>
+              <span id="badge-waste-analysis" class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-slate-200">Analyzing</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider block">Waste production</span>
+              <span id="val-waste-emissions" class="text-lg font-extrabold text-slate-800 dark:text-slate-100">0 kg CO₂</span>
+            </div>
+            <p id="reco-waste" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Assessing composting indicators and packaging trash outputs.</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-700/60 mt-4 flex justify-between items-center text-[11px] font-semibold text-brand-light">
+            <span>Potential Reduction:</span>
+            <span id="reco-waste-savings">--</span>
+          </div>
+        </div>
+
+        <!-- Transportation Card -->
+        <div id="card-transport-analysis" class="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="p-2 bg-emerald-100 dark:bg-emerald-950/40 text-brand-light rounded-xl"><i class="fa-solid fa-car-side"></i></span>
+              <span id="badge-transport-analysis" class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-slate-200">Analyzing</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider block">Commute Impact</span>
+              <span id="val-transport-emissions" class="text-lg font-extrabold text-slate-800 dark:text-slate-100">0 kg CO₂</span>
+            </div>
+            <p id="reco-transport" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Analyzing carbon footprint impact from travel logistics.</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-700/60 mt-4 flex justify-between items-center text-[11px] font-semibold text-brand-light">
+            <span>Potential Reduction:</span>
+            <span id="reco-transport-savings">--</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- GOAL GENERATOR MODULE & RANDOM TIP BLOCKS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-8">
+        
+        <!-- AI Goal Generator (7 Cols) -->
+        <div class="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div class="flex items-center space-x-3">
+              <span class="p-2 bg-emerald-100 dark:bg-emerald-950 text-brand-light rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-bullseye text-lg"></i>
+              </span>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">AI Weekly Sustainability Goals</h3>
+            </div>
+            <button onclick="generateDynamicGoals()" class="text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 dark:bg-slate-800 dark:hover:bg-slate-700/80 text-brand-light px-3.5 py-2 rounded-xl border border-emerald-100 dark:border-slate-700 transition-colors">
+              <i class="fa-solid fa-arrows-rotate mr-1"></i> Refresh Goals
+            </button>
+          </div>
+
+          <!-- Goal elements dynamically written here -->
+          <div id="goals-container" class="space-y-4">
+            <!-- Loading/State indicators -->
+          </div>
+        </div>
+
+        <!-- Random Tips Generator (5 Cols) -->
+        <div class="lg:col-span-5 glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg space-y-6 relative overflow-hidden bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50">
+          <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <span class="p-2 bg-brand-sky/20 text-brand-sky rounded-xl flex items-center justify-center">
+              <i class="fa-solid fa-lightbulb text-lg"></i>
+            </span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Daily Ecosphere Tips</h3>
+          </div>
+
+          <div class="min-h-[140px] flex flex-col justify-between">
+            <div id="tip-display-box" class="space-y-3">
+              <!-- Tip injection -->
+              <p class="text-sm text-slate-600 dark:text-slate-300 italic font-medium leading-relaxed">"Optimize and manage smart environments for a healthy lifestyle..."</p>
+              <span class="inline-block text-[10px] font-bold text-brand-sky tracking-wider uppercase bg-brand-sky/10 px-2.5 py-1 rounded-md">General Advice</span>
+            </div>
+
+            <button onclick="generateRandomTip()" class="w-full mt-6 py-3 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold rounded-2xl flex items-center justify-center transition-colors shadow-sm">
+              <i class="fa-solid fa-bolt mr-2 text-brand-light"></i> Get New Eco Tip
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HISTORY LOG, TRENDS & BADGING WORKSPACE -->
+  <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Achievements & Badging System (4 cols) -->
+      <div class="lg:col-span-4 glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg space-y-6">
+        <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <span class="p-2 bg-brand-light/20 text-brand-light rounded-xl flex items-center justify-center">
+            <i class="fa-solid fa-trophy text-lg"></i>
+          </span>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Eco Achievements</h3>
+        </div>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400">Reduce your environmental footprint to unlock official rewards and metrics badges:</p>
+
+        <!-- Achievement badges grid -->
+        <div class="space-y-4">
+          
+          <!-- Badge 1 -->
+          <div id="badge-eco-beginner" class="flex items-center space-x-4 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 opacity-40 transition-opacity">
+            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-2xl">
+              🌱
+            </div>
+            <div>
+              <span class="block text-sm font-bold text-slate-800 dark:text-slate-200">Eco Beginner</span>
+              <span class="block text-[10px] text-slate-500">Calculate emissions once</span>
+            </div>
+          </div>
+
+          <!-- Badge 2 -->
+          <div id="badge-green-contributor" class="flex items-center space-x-4 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 opacity-40 transition-opacity">
+            <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center text-2xl">
+              🌿
+            </div>
+            <div>
+              <span class="block text-sm font-bold text-slate-800 dark:text-slate-200">Green Contributor</span>
+              <span class="block text-[10px] text-slate-500">Sustain a score above 50</span>
+            </div>
+          </div>
+
+          <!-- Badge 3 -->
+          <div id="badge-sustain-champion" class="flex items-center space-x-4 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 opacity-40 transition-opacity">
+            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl">
+              🌳
+            </div>
+            <div>
+              <span class="block text-sm font-bold text-slate-800 dark:text-slate-200">Sustain Champion</span>
+              <span class="block text-[10px] text-slate-500">Maintain a score above 75</span>
+            </div>
+          </div>
+
+          <!-- Badge 4 -->
+          <div id="badge-carbon-neutral" class="flex items-center space-x-4 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 opacity-40 transition-opacity">
+            <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-2xl">
+              🏆
+            </div>
+            <div>
+              <span class="block text-sm font-bold text-slate-800 dark:text-slate-200">Carbon Neutral Hero</span>
+              <span class="block text-[10px] text-slate-500">Achieve a perfect 90+ score</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Monthly Progress Tracker & Historical Table (8 cols) -->
+      <div class="lg:col-span-8 glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center space-x-3">
+            <span class="p-2 bg-brand-sky/20 text-brand-sky rounded-xl flex items-center justify-center">
+              <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+            </span>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Calculation Log & History</h3>
+              <p class="text-xs text-slate-500">Historical performance saved to browser local storage</p>
+            </div>
+          </div>
+          <button onclick="clearHistoryLog()" class="self-start text-xs font-bold text-rose-500 hover:text-rose-600 bg-rose-50 dark:bg-rose-950/20 hover:bg-rose-100 px-3 py-2 rounded-xl border border-rose-100 dark:border-rose-900/30 transition-colors">
+            <i class="fa-solid fa-trash mr-1"></i> Wipe History
+          </button>
+        </div>
+
+        <!-- Responsive Log Table -->
+        <div class="overflow-x-auto w-full">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-100 dark:border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-4">Score</th>
+                <th class="py-3 px-4">Footprint</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/50 text-sm">
+              <!-- Log values injected -->
+            </tbody>
+          </table>
+          
+          <!-- Empty State -->
+          <div id="history-empty-state" class="hidden text-center py-12 space-y-3">
+            <div class="text-4xl text-slate-300 dark:text-slate-600"><i class="fa-solid fa-box-open"></i></div>
+            <p class="text-sm text-slate-400">No logs stored yet. Enter numbers and log calculations above!</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AI CHATBOT INTERACTIVE INTERFACE -->
+  <section id="chatbot" class="py-24 bg-slate-100 dark:bg-slate-900/50 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+        <span class="text-xs font-bold text-brand-light tracking-widest uppercase font-display block">SaaS AI Assistant</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">Ask the Ecosphere AI Advisor</h2>
+        <p class="text-slate-600 dark:text-slate-400">
+          Have questions about energy efficiency, composting, or reduction practices? Use the chatbot below for helpful responses.
+        </p>
+      </div>
+
+      <!-- Chatbot Widget Glass Box -->
+      <div class="glass-panel rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-xl overflow-hidden flex flex-col h-[520px]">
+        
+        <!-- Chat Header -->
+        <div class="bg-gradient-to-r from-brand-light to-brand-teal px-6 py-4 flex items-center justify-between text-white">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div>
+              <span class="block font-bold font-display text-sm">Carbon-Bot Assistant</span>
+              <span class="block text-[10px] text-emerald-100 tracking-wider flex items-center">
+                <span class="w-1.5 h-1.5 bg-emerald-300 rounded-full inline-block mr-1.5 animate-pulse"></span> Online & Listening
+              </span>
+            </div>
+          </div>
+          <span class="text-xs bg-white/15 px-2.5 py-1 rounded-lg">Eco-Advisor</span>
+        </div>
+
+        <!-- Chat Area (Scrollable) -->
+        <div id="chat-messages-scroll" class="flex-1 p-6 overflow-y-auto space-y-4 bg-slate-50/50 dark:bg-slate-900/10">
+          
+          <!-- Welcoming Agent Balloon -->
+          <div class="flex items-start space-x-3.5 max-w-[85%]">
+            <div class="w-8 h-8 rounded-full bg-brand-light flex-shrink-0 flex items-center justify-center text-xs text-white font-bold">AI</div>
+            <div class="p-3.5 bg-white dark:bg-slate-800 rounded-2xl rounded-tl-none border border-slate-200/50 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 shadow-sm leading-relaxed">
+              Hello there! I'm your interactive Carbon-Bot Sustainability Assistant. Ask me how to lower your footprint, save water, cut energy use, or make composting fun!
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Chat Prompt Suggested Quick Actions -->
+        <div class="px-6 py-2.5 bg-slate-100/60 dark:bg-slate-800/40 border-t border-slate-200/50 dark:border-slate-700/50 flex gap-2 overflow-x-auto whitespace-nowrap scrollbar-hide text-xs">
+          <button onclick="triggerQuickChat('How can I reduce my carbon footprint?')" class="bg-white dark:bg-slate-800 hover:text-brand-light dark:hover:text-brand-light border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 transition-colors">Reduce Footprint</button>
+          <button onclick="triggerQuickChat('How much water should I use daily?')" class="bg-white dark:bg-slate-800 hover:text-brand-light dark:hover:text-brand-light border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 transition-colors">Daily Water Tips</button>
+          <button onclick="triggerQuickChat('How can I save electricity?')" class="bg-white dark:bg-slate-800 hover:text-brand-light dark:hover:text-brand-light border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 transition-colors">Electricity Saving</button>
+          <button onclick="triggerQuickChat('What is sustainable living?')" class="bg-white dark:bg-slate-800 hover:text-brand-light dark:hover:text-brand-light border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 transition-colors">Sustainable Living</button>
+        </div>
+
+        <!-- Chat Input Field -->
+        <form id="chat-input-form" onsubmit="handleChatSubmit(event)" class="p-4 bg-white dark:bg-slate-800 border-t border-slate-100 dark:border-slate-700 flex items-center space-x-3">
+          <input type="text" id="chat-text-input" placeholder="Ask your environmental question..." class="flex-1 px-4 py-3 bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-xl focus:outline-none focus:border-brand-light text-xs" required>
+          <button type="submit" class="w-11 h-11 rounded-xl bg-brand-light hover:bg-emerald-600 text-white flex items-center justify-center transition-colors shadow-md shadow-emerald-500/10">
+            <i class="fa-solid fa-paper-plane text-sm"></i>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
+      <span class="text-xs font-bold text-brand-light tracking-widest uppercase font-display block">Community Voices</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Trusted by Conscious Citizen Innovators</h2>
+      <p class="text-slate-600 dark:text-slate-400">See how households are taking structural action to monitor and optimize their resource footprints.</p>
+    </div>
+
+    <!-- Testimonials grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Card 1 -->
+      <div class="p-8 rounded-3xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 shadow-sm space-y-6">
+        <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-full bg-brand-light/20 flex items-center justify-center text-brand-light font-bold text-lg">JS</div>
+          <div>
+            <span class="block font-bold text-slate-900 dark:text-white">Julianne Smith</span>
+            <span class="block text-xs text-slate-400">Urban Architect</span>
+          </div>
+        </div>
+        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed italic">
+          "The instant recalculations make it so easy to see where my home is wasting electricity. Since tracking, I've managed to bring our household bills down significantly."
+        </p>
+        <div class="flex text-amber-400 text-xs gap-1">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="p-8 rounded-3xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 shadow-sm space-y-6">
+        <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-full bg-brand-sky/20 flex items-center justify-center text-brand-sky font-bold text-lg">MD</div>
+          <div>
+            <span class="block font-bold text-slate-900 dark:text-white">Marcus Davis</span>
+            <span class="block text-xs text-slate-400">Environmental Science Major</span>
+          </div>
+        </div>
+        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed italic">
+          "The 'What-If' simulator is brilliant. It shows exactly how slight lifestyle changes affect global projections. This is the future of sustainable living interfaces."
+        </p>
+        <div class="flex text-amber-400 text-xs gap-1">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="p-8 rounded-3xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 shadow-sm space-y-6">
+        <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-full bg-brand-teal/20 flex items-center justify-center text-brand-teal font-bold text-lg">EP</div>
+          <div>
+            <span class="block font-bold text-slate-900 dark:text-white">Elena Petrova</span>
+            <span class="block text-xs text-slate-400">Homestead Enthusiast</span>
+          </div>
+        </div>
+        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed italic">
+          "The AI Goal Generator creates achievable steps each week. I've successfully met three milestones in a row, unlocking the Green Contributor badge!"
+        </p>
+        <div class="flex text-amber-400 text-xs gap-1">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="py-24 bg-slate-100 dark:bg-slate-900/50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      
+      <div class="text-center space-y-4 mb-16">
+        <span class="text-xs font-bold text-brand-light tracking-widest uppercase font-display block">Knowledge Center</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
+        <p class="text-slate-600 dark:text-slate-400">Everything you need to know about emissions analysis, calculations, and optimization strategies.</p>
+      </div>
+
+      <!-- Accordion Parent -->
+      <div class="space-y-4">
+        
+        <!-- Accordion 1 -->
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+          <button onclick="toggleAccordion('faq-1')" class="w-full p-6 text-left font-bold flex justify-between items-center text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors">
+            <span>What is a carbon footprint?</span>
+            <i id="icon-faq-1" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+          </button>
+          <div id="faq-1" class="hidden p-6 pt-0 text-sm text-slate-500 dark:text-slate-400 border-t border-slate-50 dark:border-slate-700/60 leading-relaxed">
+            A carbon footprint is the total amount of greenhouse gases (including carbon dioxide and methane) that are generated by our actions. It covers everything from electrical grid draw to tailpipe transport emissions and landfill waste decay.
+          </div>
+        </div>
+
+        <!-- Accordion 2 -->
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+          <button onclick="toggleAccordion('faq-2')" class="w-full p-6 text-left font-bold flex justify-between items-center text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors">
+            <span>How is the carbon footprint calculated here?</span>
+            <i id="icon-faq-2" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+          </button>
+          <div id="faq-2" class="hidden p-6 pt-0 text-sm text-slate-500 dark:text-slate-400 border-t border-slate-50 dark:border-slate-700/60 leading-relaxed">
+            Our application applies globally accepted multipliers (such as average EPA electrical emission factors of approximately 0.45kg CO2 per kWh, water infrastructure factors of 0.0003kg per Liter, municipal waste metrics of 0.5kg per kg, and standard vehicle commutes of 0.18kg per km) to compute monthly atmospheric outputs dynamically.
+          </div>
+        </div>
+
+        <!-- Accordion 3 -->
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+          <button onclick="toggleAccordion('faq-3')" class="w-full p-6 text-left font-bold flex justify-between items-center text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors">
+            <span>Why should I monitor emissions?</span>
+            <i id="icon-faq-3" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+          </button>
+          <div id="faq-3" class="hidden p-6 pt-0 text-sm text-slate-500 dark:text-slate-400 border-t border-slate-50 dark:border-slate-700/60 leading-relaxed">
+            Monitoring emissions builds awareness. By pinpointing exactly which source accounts for the highest percentage of your monthly footprint, you can focus on actionable conservation targets with confidence.
+          </div>
+        </div>
+
+        <!-- Accordion 4 -->
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+          <button onclick="toggleAccordion('faq-4')" class="w-full p-6 text-left font-bold flex justify-between items-center text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors">
+            <span>How does the AI advisor work?</span>
+            <i id="icon-faq-4" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+          </button>
+          <div id="faq-4" class="hidden p-6 pt-0 text-sm text-slate-500 dark:text-slate-400 border-t border-slate-50 dark:border-slate-700/60 leading-relaxed">
+            The AI Advisor parses live slider positions, determines the primary contributor and risk index, generates forward-looking projection trends, sets adaptive weekly goals, and answers common ecology questions through simulated chat responses.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODERN PREMIUM FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <!-- Info -->
+        <div class="space-y-4">
+          <a href="#" class="flex items-center space-x-2.5">
+            <div class="w-8 h-8 rounded-lg bg-brand-light flex items-center justify-center text-white shadow">
+              <i class="fa-solid fa-leaf text-base"></i>
+            </div>
+            <span class="text-lg font-bold font-display tracking-tight text-slate-900 dark:text-white">EcoSphere</span>
+          </a>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Delivering accessible, AI-powered carbon analysis modules to help global households understand and reduce their carbon footprint.
+          </p>
+        </div>
+
+        <!-- Links 1 -->
+        <div class="space-y-3">
+          <span class="block text-xs font-bold text-slate-400 uppercase tracking-widest">Platform</span>
+          <ul class="space-y-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <li><a href="#home" class="hover:text-brand-light transition-colors">Home Landing</a></li>
+            <li><a href="#about" class="hover:text-brand-light transition-colors">About Mission</a></li>
+            <li><a href="#features" class="hover:text-brand-light transition-colors">Ecosphere Modules</a></li>
+            <li><a href="#workspace" class="hover:text-brand-light transition-colors">Workspace</a></li>
+          </ul>
+        </div>
+
+        <!-- Links 2 -->
+        <div class="space-y-3">
+          <span class="block text-xs font-bold text-slate-400 uppercase tracking-widest">Interactive tools</span>
+          <ul class="space-y-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <li><a href="#workspace" class="hover:text-brand-light transition-colors">Smart Calculator</a></li>
+            <li><a href="#workspace" class="hover:text-brand-light transition-colors">What-If Simulators</a></li>
+            <li><a href="#chatbot" class="hover:text-brand-light transition-colors">AI Chat Assistant</a></li>
+            <li><a href="#workspace" class="hover:text-brand-light transition-colors">History Log & Analytics</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div class="space-y-3">
+          <span class="block text-xs font-bold text-slate-400 uppercase tracking-widest">Compliance</span>
+          <ul class="space-y-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <li><a href="#" class="hover:text-brand-light transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-brand-light transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-brand-light transition-colors">GDPR compliance</a></li>
+            <li><a href="#" class="hover:text-brand-light transition-colors">Emission Factors API</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Border Bottom Credits -->
+      <div class="pt-8 border-t border-slate-100 dark:border-slate-800/60 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+        <span>&copy; 2026 EcoSphere Carbon Footprint Tracker. All rights reserved.</span>
+        <span class="flex items-center space-x-1">
+          <span>Designed for a sustainable tomorrow</span>
+          <i class="fa-solid fa-heart text-rose-500 animate-pulse"></i>
+        </span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- COMPREHENSIVE JAVA SCRIPT INJECTION (ENGINE) -->
+  <script>
+    // System Variables
+    let userEmissionsChart = null;
+    let historyLogs = [];
+
+    // Preloaded Tips Pool
+    const ecoTipsPool = [
+      { text: "Switching to LED bulbs uses 75% less energy and lasts up to 25 times longer than incandescent bulbs.", category: "Electricity" },
+      { text: "Reducing shower times by just 2 minutes can save up to 3,500 Liters of water per household annually.", category: "Water" },
+      { text: "Composting organic leftovers stops landfill decomposition which creates highly toxic methane emissions.", category: "Waste" },
+      { text: "Inflating vehicle tires to the correct pressure can improve fuel efficiency by up to 3% instantly.", category: "Transportation" },
+      { text: "Washing laundry in cold water saves around 90% of the energy needed to run a standard washing machine.", category: "Electricity" },
+      { text: "Reusing plastic shopping bags or switching to canvas alternatives stops landfill congestion and ocean contamination.", category: "Waste" },
+      { text: "Leaving electronics on standby still pulls 'phantom power'. Unplug chargers when they aren't actively in use.", category: "Electricity" }
+    ];
+
+    // Dom Elements
+    const inputEnergy = document.getElementById('input-energy');
+    const inputWater = document.getElementById('input-water');
+    const inputWaste = document.getElementById('input-waste');
+    const inputTransport = document.getElementById('input-transport');
+
+    const labelEnergy = document.getElementById('label-energy');
+    const labelWater = document.getElementById('label-water');
+    const labelWaste = document.getElementById('label-waste');
+    const labelTransport = document.getElementById('label-transport');
+
+    // Sim elements
+    const simEnergy = document.getElementById('sim-energy');
+    const simWater = document.getElementById('sim-water');
+    const simWaste = document.getElementById('sim-waste');
+    const simTransport = document.getElementById('sim-transport');
+
+    const labelSimEnergy = document.getElementById('label-sim-energy');
+    const labelSimWater = document.getElementById('label-sim-water');
+    const labelSimWaste = document.getElementById('label-sim-waste');
+    const labelSimTransport = document.getElementById('label-sim-transport');
+
+    const simulatedFootprintBox = document.getElementById('simulated-footprint');
+    const simulatedScoreDelta = document.getElementById('simulated-score-delta');
+
+    // Dashboard score/status text
+    const scoreTextNumber = document.getElementById('score-text-number');
+    const scoreTotalFootprint = document.getElementById('score-total-footprint');
+    const badgeRatingPill = document.getElementById('badge-rating-pill');
+    const radialScoreBar = document.getElementById('radial-score-bar');
+
+    // On load, run initialization
+    window.onload = function() {
+      // Manage theme on load
+      initializeTheme();
+      
+      // Load logged calculations
+      loadHistoryFromStorage();
+      
+      // Launch initial calculation & chart render
+      calculateCarbonFootprint();
+      
+      // Animate Stats Strips
+      animateCounterOnScroll('count-households', 500, '+');
+      animateCounterOnScroll('count-water', 1000000, 'L+');
+      animateCounterOnScroll('count-compliance', 92, '%');
+      animateCounterOnScroll('count-emissions', 30, '%');
+
+      // Setup Inputs Event Listeners for real-time reactivity
+      [inputEnergy, inputWater, inputWaste, inputTransport].forEach(input => {
+        input.addEventListener('input', () => {
+          updateCalculatorLabels();
+          calculateCarbonFootprint();
+        });
+      });
+
+      // Setup Simulator Event Listeners
+      [simEnergy, simWater, simWaste, simTransport].forEach(sim => {
+        sim.addEventListener('input', () => {
+          updateSimulatorLabels();
+          runWhatIfSimulation();
+        });
+      });
+
+      // Initial Tip
+      generateRandomTip();
+
+      // Initial Goals
+      generateDynamicGoals();
+    }
+
+    // Toggle Mobile Navigation
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+    });
+
+    // Toggle Theme (Dark / Light)
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    
+    themeToggleBtn.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        themeIcon.className = 'fa-solid fa-moon text-lg';
+        localStorage.setItem('theme-preference', 'light');
+        showNotification('Light Theme active!', 'info');
+      } else {
+        document.documentElement.classList.add('dark');
+        themeIcon.className = 'fa-solid fa-sun text-lg text-amber-400';
+        localStorage.setItem('theme-preference', 'dark');
+        showNotification('Dark Theme active!', 'info');
+      }
+      // Re-render chart to adapt colors
+      calculateCarbonFootprint();
+    });
+
+    function initializeTheme() {
+      const savedTheme = localStorage.getItem('theme-preference');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        themeIcon.className = 'fa-solid fa-sun text-lg text-amber-400';
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeIcon.className = 'fa-solid fa-moon text-lg';
+      }
+    }
+
+    // Reset inputs
+    function resetCalculator() {
+      inputEnergy.value = 250;
+      inputWater.value = 150;
+      inputWaste.value = 15;
+      inputTransport.value = 35;
+      
+      // Reset simulator values as well
+      simEnergy.value = 0;
+      simWater.value = 0;
+      simWaste.value = 0;
+      simTransport.value = 0;
+
+      updateCalculatorLabels();
+      updateSimulatorLabels();
+      calculateCarbonFootprint();
+      showNotification('Input sliders reset to baseline parameters.', 'info');
+    }
+
+    // Dynamic Updates of Labels
+    function updateCalculatorLabels() {
+      labelEnergy.textContent = `${inputEnergy.value} kWh`;
+      labelWater.textContent = `${inputWater.value} Liters`;
+      labelWaste.textContent = `${inputWaste.value} kg`;
+      labelTransport.textContent = `${inputTransport.value} km`;
+    }
+
+    function updateSimulatorLabels() {
+      labelSimEnergy.textContent = `${simEnergy.value}%`;
+      labelSimWater.textContent = `${simWater.value}%`;
+      labelSimWaste.textContent = `${simWaste.value}%`;
+      labelSimTransport.textContent = `${simTransport.value}%`;
+    }
+
+    // Calculation Core
+    function calculateCarbonFootprint() {
+      // Multipliers:
+      // Energy: Monthly kWh * 0.45 kg CO2e per kWh
+      // Water: Daily L * 30 days * 0.0003 kg CO2e per Liter
+      // Waste: Weekly kg * 4.33 weeks * 0.5 kg CO2e per kg
+      // Transport: Daily km * 30 days * 0.18 kg CO2e per km
+
+      const valEnergy = parseFloat(inputEnergy.value);
+      const valWater = parseFloat(inputWater.value);
+      const valWaste = parseFloat(inputWaste.value);
+      const valTransport = parseFloat(inputTransport.value);
+
+      const carbonEnergy = Math.round(valEnergy * 0.45);
+      const carbonWater = Math.round(valWater * 30 * 0.0003);
+      const carbonWaste = Math.round(valWaste * 4.33 * 0.5);
+      const carbonTransport = Math.round(valTransport * 30 * 0.18);
+
+      const totalMonthlyCarbon = carbonEnergy + carbonWater + carbonWaste + carbonTransport;
+
+      // Map to a Score between 10 and 100
+      // 0-150 kg: Score 90-100 (Eco Champion)
+      // 151-300 kg: Score 70-89 (Green Living)
+      // 301-600 kg: Score 40-69 (Improving)
+      // > 600 kg: Score 10-39 (High Impact)
+      let score = 100;
+      if (totalMonthlyCarbon < 150) {
+        score = Math.round(100 - (totalMonthlyCarbon / 15));
+      } else if (totalMonthlyCarbon < 300) {
+        score = Math.round(90 - ((totalMonthlyCarbon - 150) / 7.5));
+      } else if (totalMonthlyCarbon < 600) {
+        score = Math.round(70 - ((totalMonthlyCarbon - 300) / 10));
+      } else {
+        score = Math.max(10, Math.round(40 - ((totalMonthlyCarbon - 600) / 20)));
+      }
+
+      // Update basic visual indicators
+      scoreTextNumber.textContent = score;
+      document.getElementById('hero-live-score').textContent = `${score} / 100`;
+      scoreTotalFootprint.textContent = `${totalMonthlyCarbon} kg CO₂e / mo`;
+
+      // Update SVG circle representation
+      // Max dasharray is 440 (circumference of r=70 circle is 2*pi*70 ~= 439.8)
+      const offset = 440 - (440 * score) / 100;
+      radialScoreBar.setAttribute('stroke-dashoffset', offset);
+
+      // Determine Badge Rating & styling
+      let ratingClass = 'bg-slate-400';
+      let ratingText = 'Uncalculated';
+      
+      if (score >= 85) {
+        ratingClass = 'bg-emerald-500';
+        ratingText = '🌳 Eco Champion';
+        radialScoreBar.className.baseVal = 'text-emerald-500 transition-all duration-500';
+      } else if (score >= 65) {
+        ratingClass = 'bg-teal-500';
+        ratingText = '🌿 Green Living';
+        radialScoreBar.className.baseVal = 'text-teal-500 transition-all duration-500';
+      } else if (score >= 40) {
+        ratingClass = 'bg-amber-500';
+        ratingText = '🌱 Improving';
+        radialScoreBar.className.baseVal = 'text-amber-500 transition-all duration-500';
+      } else {
+        ratingClass = 'bg-rose-500';
+        ratingText = '⚠️ High Impact';
+        radialScoreBar.className.baseVal = 'text-rose-500 transition-all duration-500';
+      }
+
+      badgeRatingPill.className = `px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-white ${ratingClass}`;
+      badgeRatingPill.textContent = ratingText;
+
+      // Update AI Recommendation Panel Outputs
+      updateAnalysisCards(carbonEnergy, carbonWater, carbonWaste, carbonTransport);
+
+      // Analyze Highest Impact Module
+      analyzeHighestImpact(carbonEnergy, carbonWater, carbonWaste, carbonTransport, totalMonthlyCarbon);
+
+      // Calculate Projections
+      runFuturePrediction(totalMonthlyCarbon, score);
+
+      // Update Chart visually
+      renderChart(carbonEnergy, carbonWater, carbonWaste, carbonTransport);
+
+      // Trigger automatic simulation refresh in case sliders are loaded
+      runWhatIfSimulation();
+
+      // Check current score for achievement badges
+      refreshBadgeAchievements(score);
+    }
+
+    // Update individual Real-time Analysis Cards
+    function updateAnalysisCards(energy, water, waste, transport) {
+      // Energy
+      const elEnergyVal = document.getElementById('val-energy-emissions');
+      const elEnergyBadge = document.getElementById('badge-energy-analysis');
+      const elEnergyReco = document.getElementById('reco-energy');
+      elEnergyVal.textContent = `${energy} kg CO₂e`;
+      document.getElementById('reco-energy-savings').textContent = '22%';
+      if (energy < 100) {
+        setCardStyle('card-energy-analysis', elEnergyBadge, 'Low', 'emerald');
+        elEnergyReco.textContent = "Great job keeping power use low! Continue using energy star units.";
+      } else if (energy < 250) {
+        setCardStyle('card-energy-analysis', elEnergyBadge, 'Moderate', 'amber');
+        elEnergyReco.textContent = "Consider washing clothes in cold cycles to minimize heat coil emissions.";
+      } else {
+        setCardStyle('card-energy-analysis', elEnergyBadge, 'High', 'rose');
+        elEnergyReco.textContent = "Unplug high-draw idle electronics. Swap old incandescents for LED bulbs.";
+      }
+
+      // Water
+      const elWaterVal = document.getElementById('val-water-emissions');
+      const elWaterBadge = document.getElementById('badge-water-analysis');
+      const elWaterReco = document.getElementById('reco-water');
+      elWaterVal.textContent = `${water} kg CO₂e`;
+      document.getElementById('reco-water-savings').textContent = '15%';
+      if (water < 2) {
+        setCardStyle('card-water-analysis', elWaterBadge, 'Low', 'emerald');
+        elWaterReco.textContent = "Excellent municipal water draw. Consider rain harvesting as well.";
+      } else if (water < 4) {
+        setCardStyle('card-water-analysis', elWaterBadge, 'Moderate', 'amber');
+        elWaterReco.textContent = "Slightly elevated. Installing low-flow aerators on taps cuts water by 30%.";
+      } else {
+        setCardStyle('card-water-analysis', elWaterBadge, 'High', 'rose');
+        elWaterReco.textContent = "High daily usage. Check pipes for leaks and limit showers to 5 minutes.";
+      }
+
+      // Waste
+      const elWasteVal = document.getElementById('val-waste-emissions');
+      const elWasteBadge = document.getElementById('badge-waste-analysis');
+      const elWasteReco = document.getElementById('reco-waste');
+      elWasteVal.textContent = `${waste} kg CO₂e`;
+      document.getElementById('reco-waste-savings').textContent = '18%';
+      if (waste < 25) {
+        setCardStyle('card-waste-analysis', elWasteBadge, 'Low', 'emerald');
+        elWasteReco.textContent = "Commendable trash levels. Recycling is efficient.";
+      } else if (waste < 50) {
+        setCardStyle('card-waste-analysis', elWasteBadge, 'Moderate', 'amber');
+        elWasteReco.textContent = "Consider dividing household trash into plastics, organic matter and compost.";
+      } else {
+        setCardStyle('card-waste-analysis', elWasteBadge, 'High', 'rose');
+        elWasteReco.textContent = "High trash volumes. Buy in bulk to reduce packaging plastics.";
+      }
+
+      // Transport
+      const elTransportVal = document.getElementById('val-transport-emissions');
+      const elTransportBadge = document.getElementById('badge-transport-analysis');
+      const elTransportReco = document.getElementById('reco-transport');
+      elTransportVal.textContent = `${transport} kg CO₂e`;
+      document.getElementById('reco-transport-savings').textContent = '25%';
+      if (transport < 100) {
+        setCardStyle('card-transport-analysis', elTransportBadge, 'Low', 'emerald');
+        elTransportReco.textContent = "Low emissions from commuting. Consider active cycling or walking.";
+      } else if (transport < 250) {
+        setCardStyle('card-transport-analysis', elTransportBadge, 'Moderate', 'amber');
+        elTransportReco.textContent = "Consider carpooling or using public transit at least twice a week.";
+      } else {
+        setCardStyle('card-transport-analysis', elTransportBadge, 'High', 'rose');
+        elTransportReco.textContent = "Very high commuting impact. Shift errands closer or consider electric vehicles.";
+      }
+    }
+
+    function setCardStyle(cardId, badgeEl, text, status) {
+      const card = document.getElementById(cardId);
+      card.className = "p-6 rounded-3xl bg-white dark:bg-slate-800 border flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow transition-colors " +
+                        (status === 'emerald' ? 'border-emerald-500/20' : status === 'amber' ? 'border-amber-500/20' : 'border-rose-500/20');
+
+      badgeEl.textContent = text;
+      badgeEl.className = "px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase text-white " +
+                           (status === 'emerald' ? 'bg-emerald-500' : status === 'amber' ? 'bg-amber-500' : 'bg-rose-500');
+    }
+
+    // Identify and highlight the highest impact source
+    function analyzeHighestImpact(energy, water, waste, transport, total) {
+      const label = document.getElementById('highest-impact-label');
+      const reco = document.getElementById('highest-impact-reco');
+      const banner = document.getElementById('highest-impact-banner');
+
+      if (total === 0) {
+        label.textContent = "No Impact Detected";
+        reco.textContent = "Increase input values to assess environmental metrics.";
+        banner.className = "p-4 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 flex items-start space-x-3";
+        return;
+      }
+
+      // Find Max
+      const arr = [
+        { name: 'Energy Consumption', val: energy, desc: "Reduce electricity waste by installing smart power strips and upgrading old appliances." },
+        { name: 'Water Usage Infrastructure', val: water, desc: "Limit heavy garden watering during peak heat and install aerators on all faucets." },
+        { name: 'Waste Management & Landfill', val: waste, desc: "Start an organic compost bin and reduce purchase of plastic packaging." },
+        { name: 'Transportation Emissions', val: transport, desc: "Swap vehicle trips with carpooling, hybrid commuting, or cycling." }
+      ];
+
+      arr.sort((a, b) => b.val - a.val);
+      const primary = arr[0];
+      const percentage = Math.round((primary.val / total) * 100);
+
+      label.textContent = `${primary.name} (${percentage}%)`;
+      reco.textContent = `${primary.desc} Saving options here can reduce your score footprint dramatically.`;
+      
+      // Update warning box color code
+      banner.className = "p-4 bg-amber-500/10 rounded-2xl border border-amber-500/20 flex items-start space-x-3";
+    }
+
+    // AI Prediction Projections
+    function runFuturePrediction(currentFootprint, currentScore) {
+      const label = document.getElementById('prediction-trend-label');
+      const badge = document.getElementById('prediction-trend-badge');
+      const desc = document.getElementById('prediction-trend-reco');
+
+      // AI Logic: Forecast next month depending on footprint
+      // If score is good (>75), we project further natural reduction. 
+      // If score is poor (<50), we predict increased environmental risks.
+      if (currentScore >= 75) {
+        label.textContent = "Stable to Decreasing";
+        badge.textContent = "Eco Safe";
+        badge.className = "px-2 py-0.5 rounded text-[10px] font-bold text-white uppercase bg-emerald-500";
+        desc.textContent = "Excellent habits will lower your atmospheric grid load by an estimated 5.4% next month.";
+      } else if (currentScore >= 50) {
+        label.textContent = "Fluctuating";
+        badge.textContent = "Moderate";
+        badge.className = "px-2 py-0.5 rounded text-[10px] font-bold text-white uppercase bg-amber-500";
+        desc.textContent = "Consumption matches local averages. Changing small habits next week will protect your index trend.";
+      } else {
+        label.textContent = "Increasing Risks";
+        badge.textContent = "High Risk";
+        badge.className = "px-2 py-0.5 rounded text-[10px] font-bold text-white uppercase bg-rose-500";
+        desc.textContent = "Without immediate actions, heating demands and vehicle commutes are expected to increase emissions by 8.2%.";
+      }
+    }
+
+    // What-If Live Simulation Calculations
+    function runWhatIfSimulation() {
+      const valEnergy = parseFloat(inputEnergy.value);
+      const valWater = parseFloat(inputWater.value);
+      const valWaste = parseFloat(inputWaste.value);
+      const valTransport = parseFloat(inputTransport.value);
+
+      // Calculations minus simulator savings %
+      const simEnergyPercent = parseFloat(simEnergy.value) / 100;
+      const simWaterPercent = parseFloat(simWater.value) / 100;
+      const simWastePercent = parseFloat(simWaste.value) / 100;
+      const simTransportPercent = parseFloat(simTransport.value) / 100;
+
+      const simEnergyVal = valEnergy * (1 - simEnergyPercent);
+      const simWaterVal = valWater * (1 - simWaterPercent);
+      const simWasteVal = valWaste * (1 - simWastePercent);
+      const simTransportVal = valTransport * (1 - simTransportPercent);
+
+      const carbonEnergy = Math.round(simEnergyVal * 0.45);
+      const carbonWater = Math.round(simWaterVal * 30 * 0.0003);
+      const carbonWaste = Math.round(simWasteVal * 4.33 * 0.5);
+      const carbonTransport = Math.round(simTransportVal * 30 * 0.18);
+
+      const totalSimFootprint = carbonEnergy + carbonWater + carbonWaste + carbonTransport;
+
+      // Map Sim score
+      let simScore = 100;
+      if (totalSimFootprint < 150) {
+        simScore = Math.round(100 - (totalSimFootprint / 15));
+      } else if (totalSimFootprint < 300) {
+        simScore = Math.round(90 - ((totalSimFootprint - 150) / 7.5));
+      } else if (totalSimFootprint < 600) {
+        simScore = Math.round(70 - ((totalSimFootprint - 300) / 10));
+      } else {
+        simScore = Math.max(10, Math.round(40 - ((totalSimFootprint - 600) / 20)));
+      }
+
+      // Current un-simulated footprint
+      const realEnergy = Math.round(valEnergy * 0.45);
+      const realWater = Math.round(valWater * 30 * 0.0003);
+      const realWaste = Math.round(valWaste * 4.33 * 0.5);
+      const realTransport = Math.round(valTransport * 30 * 0.18);
+      const realTotal = realEnergy + realWater + realWaste + realTransport;
+
+      simulatedFootprintBox.textContent = `${totalSimFootprint} kg CO₂e / mo`;
+      
+      const deltaFootprint = realTotal - totalSimFootprint;
+      if (deltaFootprint > 0) {
+        const pctSaved = Math.round((deltaFootprint / realTotal) * 100);
+        simulatedScoreDelta.innerHTML = `<span class="text-emerald-500 font-bold">Saved: ${deltaFootprint} kg (${pctSaved}%) - Score reaches ${simScore}!</span>`;
+      } else {
+        simulatedScoreDelta.textContent = "No simulated adjustments applied.";
+      }
+    }
+
+    // Chart.js render engine
+    function renderChart(energy, water, waste, transport) {
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)';
+      const textCol = isDark ? '#F8FAFC' : '#1E293B';
+
+      const dataPoints = [energy, water, waste, transport];
+
+      if (userEmissionsChart) {
+        // Update Chart
+        userEmissionsChart.data.datasets[0].data = dataPoints;
+        userEmissionsChart.options.scales.x.grid.color = gridColor;
+        userEmissionsChart.options.scales.y.grid.color = gridColor;
+        userEmissionsChart.options.scales.x.ticks.color = textCol;
+        userEmissionsChart.options.scales.y.ticks.color = textCol;
+        userEmissionsChart.update();
+      } else {
+        // Create Chart
+        const ctx = document.getElementById('emission-breakdown-chart').getContext('2d');
+        userEmissionsChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['⚡ Energy', '💧 Water', '♻ Waste', '🚗 Commute'],
+            datasets: [{
+              label: 'Emissions',
+              data: dataPoints,
+              backgroundColor: [
+                '#F59E0B', // Amber
+                '#0EA5E9', // Sky Blue
+                '#14B8A6', // Teal
+                '#22C55E'  // Emerald Green
+              ],
+              borderRadius: 12,
+              borderWidth: 0,
+              barThickness: 32
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: {
+                padding: 12,
+                backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
+                titleColor: isDark ? '#FFFFFF' : '#1E293B',
+                bodyColor: isDark ? '#F1F5F9' : '#475569',
+                borderColor: 'rgba(22, 163, 74, 0.2)',
+                borderWidth: 1,
+                displayColors: false,
+                callbacks: {
+                  label: function(context) {
+                    return `${context.parsed.y} kg CO₂e`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                grid: {
+                  color: gridColor
+                },
+                ticks: {
+                  color: textCol,
+                  font: {
+                    family: 'Inter',
+                    size: 11
+                  }
+                },
+                border: {
+                  dash: [4, 4]
+                }
+              },
+              x: {
+                grid: {
+                  display: false
+                },
+                ticks: {
+                  color: textCol,
+                  font: {
+                    family: 'Poppins',
+                    weight: 'bold',
+                    size: 12
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // Weekly Dynamic Sustainability Goal Generator
+    function generateDynamicGoals() {
+      const container = document.getElementById('goals-container');
+      container.innerHTML = "";
+
+      // Gather current calculation data to suggest relevant goals
+      const valEnergy = parseFloat(inputEnergy.value);
+      const valWater = parseFloat(inputWater.value);
+      const valWaste = parseFloat(inputWaste.value);
+      const valTransport = parseFloat(inputTransport.value);
+
+      const targets = [
+        { name: 'electricity', val: valEnergy, unit: 'kWh', icon: 'fa-bolt', text: 'Reduce home electricity by turning off unused standby units.' },
+        { name: 'municipal water', val: valWater, unit: 'L', icon: 'fa-droplet', text: 'Minimize daily shower times by 2 minutes.' },
+        { name: 'household trash', val: valWaste, unit: 'kg', icon: 'fa-trash-can', text: 'Separate plastics and organize household dry packaging recycling.' },
+        { name: 'commute distance', val: valTransport, unit: 'km', icon: 'fa-car-side', text: 'Swap a single short vehicle commute with active cycling/walking.' }
+      ];
+
+      // Sort targets to put higher emissions targets first
+      targets.sort((a, b) => b.val - a.val);
+
+      // Map top goals
+      targets.forEach((target, index) => {
+        const goalEl = document.createElement('div');
+        goalEl.className = "flex items-start space-x-4 p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/60 shadow-sm";
+        goalEl.innerHTML = `
+          <div class="p-2.5 bg-emerald-50 dark:bg-emerald-950 text-brand-light rounded-xl mt-0.5">
+            <i class="fa-solid ${target.icon}"></i>
+          </div>
+          <div class="flex-1 space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Week ${index + 1} Target</span>
+              <span class="text-[10px] bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full font-bold">Recommended</span>
+            </div>
+            <span class="block text-sm font-bold text-slate-800 dark:text-slate-100">Limit ${target.name} usage</span>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${target.text}</p>
+          </div>
+        `;
+        container.appendChild(goalEl);
+      });
+    }
+
+    // Daily Tips Randomizer
+    function generateRandomTip() {
+      const idx = Math.floor(Math.random() * ecoTipsPool.length);
+      const tip = ecoTipsPool[idx];
+
+      const box = document.getElementById('tip-display-box');
+      box.innerHTML = `
+        <p class="text-sm text-slate-600 dark:text-slate-300 italic font-medium leading-relaxed">"${tip.text}"</p>
+        <span class="inline-block text-[10px] font-bold text-brand-sky tracking-wider uppercase bg-brand-sky/10 px-2.5 py-1 rounded-md mt-2">${tip.category} Resource</span>
+      `;
+    }
+
+    // Local Storage System
+    function loadHistoryFromStorage() {
+      const stored = localStorage.getItem('ecosphere-history-logs');
+      if (stored) {
+        historyLogs = JSON.parse(stored);
+      } else {
+        // Initial Mock Logs for first-time premium visuals
+        historyLogs = [
+          { date: 'Jun 10, 2026', score: 58, footprint: 410 },
+          { date: 'Jun 15, 2026', score: 64, footprint: 345 }
+        ];
+        saveHistoryToStorage();
+      }
+      renderHistoryTable();
+    }
+
+    function saveHistoryToStorage() {
+      localStorage.setItem('ecosphere-history-logs', JSON.stringify(historyLogs));
+    }
+
+    function logCalculatedScore() {
+      const valEnergy = parseFloat(inputEnergy.value);
+      const valWater = parseFloat(inputWater.value);
+      const valWaste = parseFloat(inputWaste.value);
+      const valTransport = parseFloat(inputTransport.value);
+
+      const carbonEnergy = Math.round(valEnergy * 0.45);
+      const carbonWater = Math.round(valWater * 30 * 0.0003);
+      const carbonWaste = Math.round(valWaste * 4.33 * 0.5);
+      const carbonTransport = Math.round(valTransport * 30 * 0.18);
+      const total = carbonEnergy + carbonWater + carbonWaste + carbonTransport;
+
+      // Re-map score
+      let score = 100;
+      if (total < 150) {
+        score = Math.round(100 - (total / 15));
+      } else if (total < 300) {
+        score = Math.round(90 - ((total - 150) / 7.5));
+      } else if (total < 600) {
+        score = Math.round(70 - ((total - 300) / 10));
+      } else {
+        score = Math.max(10, Math.round(40 - ((total - 600) / 20)));
+      }
+
+      const options = { month: 'short', day: 'numeric', year: 'numeric' };
+      const dateStr = new Date().toLocaleDateString('en-US', options);
+
+      const entry = {
+        date: dateStr,
+        score: score,
+        footprint: total
+      };
+
+      // Add to array
+      historyLogs.push(entry);
+      saveHistoryToStorage();
+      renderHistoryTable();
+      showNotification('Calculation successfully logged to database!', 'success');
+      
+      // Refresh badges
+      refreshBadgeAchievements(score);
+    }
+
+    function deleteHistoryLog(index) {
+      historyLogs.splice(index, 1);
+      saveHistoryToStorage();
+      renderHistoryTable();
+      showNotification('Log entry removed successfully.', 'info');
+    }
+
+    function clearHistoryLog() {
+      historyLogs = [];
+      saveHistoryToStorage();
+      renderHistoryTable();
+      showNotification('History log cleared completely.', 'warning');
+    }
+
+    function renderHistoryTable() {
+      const tbody = document.getElementById('history-table-body');
+      const emptyState = document.getElementById('history-empty-state');
+      
+      tbody.innerHTML = "";
+
+      if (historyLogs.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      // Sort logs chronologically or reverse order to place newest on top
+      const logsToRender = [...historyLogs].reverse();
+
+      logsToRender.forEach((log, reversedIndex) => {
+        // Calculate the actual index in original array
+        const originalIndex = historyLogs.length - 1 - reversedIndex;
+        const row = document.createElement('tr');
+        row.className = "hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors";
+        row.innerHTML = `
+          <td class="py-4 px-4 font-semibold text-slate-500">${log.date}</td>
+          <td class="py-4 px-4">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold text-white ${log.score >= 80 ? 'bg-emerald-500' : log.score >= 55 ? 'bg-teal-500' : 'bg-rose-500'}">
+              ${log.score}
+            </span>
+          </td>
+          <td class="py-4 px-4 font-bold text-slate-800 dark:text-slate-200">${log.footprint} kg CO₂</td>
+          <td class="py-4 px-4 text-right">
+            <button onclick="deleteHistoryLog(${originalIndex})" class="text-rose-500 hover:text-rose-600 p-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Achievement Badges Controller
+    function refreshBadgeAchievements(currentScore) {
+      const badgeBeginner = document.getElementById('badge-eco-beginner');
+      const badgeContributor = document.getElementById('badge-green-contributor');
+      const badgeChampion = document.getElementById('badge-sustain-champion');
+      const badgeNeutral = document.getElementById('badge-carbon-neutral');
+
+      // Eco beginner unlocked if at least one calculation exists
+      if (historyLogs.length >= 1) {
+        badgeBeginner.classList.remove('opacity-40');
+        badgeBeginner.classList.add('border-emerald-500/30', 'bg-emerald-50/20');
+      } else {
+        badgeBeginner.classList.add('opacity-40');
+        badgeBeginner.classList.remove('border-emerald-500/30', 'bg-emerald-50/20');
+      }
+
+      // Green contributor unlocked if score > 50 logged
+      const hasScoreAbove50 = historyLogs.some(log => log.score >= 50);
+      if (hasScoreAbove50) {
+        badgeContributor.classList.remove('opacity-40');
+        badgeContributor.classList.add('border-teal-500/30', 'bg-teal-50/20');
+      } else {
+        badgeContributor.classList.add('opacity-40');
+        badgeContributor.classList.remove('border-teal-500/30', 'bg-teal-50/20');
+      }
+
+      // Sustain Champion unlocked if score > 75 logged
+      const hasScoreAbove75 = historyLogs.some(log => log.score >= 75);
+      if (hasScoreAbove75) {
+        badgeChampion.classList.remove('opacity-40');
+        badgeChampion.classList.add('border-blue-500/30', 'bg-blue-50/20');
+      } else {
+        badgeChampion.classList.add('opacity-40');
+        badgeChampion.classList.remove('border-blue-500/30', 'bg-blue-50/20');
+      }
+
+      // Carbon Neutral Hero unlocked if perfect 90+ scored
+      const hasPerfectScore = historyLogs.some(log => log.score >= 90);
+      if (hasPerfectScore) {
+        badgeNeutral.classList.remove('opacity-40');
+        badgeNeutral.classList.add('border-indigo-500/30', 'bg-indigo-50/20');
+      } else {
+        badgeNeutral.classList.add('opacity-40');
+        badgeNeutral.classList.remove('border-indigo-500/30', 'bg-indigo-50/20');
+      }
+    }
+
+    // AI Simulated Chatbot Logic
+    function handleChatSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('chat-text-input');
+      const query = input.value.trim();
+      if (!query) return;
+
+      appendChatMessage(query, 'user');
+      input.value = "";
+
+      // Trigger typing animation
+      showTypingIndicator();
+
+      setTimeout(() => {
+        removeTypingIndicator();
+        const response = getChatbotResponse(query);
+        appendChatMessage(response, 'bot');
+      }, 1200);
+    }
+
+    // Trigger quick click chats
+    function triggerQuickChat(promptText) {
+      appendChatMessage(promptText, 'user');
+      showTypingIndicator();
+
+      setTimeout(() => {
+        removeTypingIndicator();
+        const response = getChatbotResponse(promptText);
+        appendChatMessage(response, 'bot');
+      }, 1000);
+    }
+
+    function appendChatMessage(text, sender) {
+      const area = document.getElementById('chat-messages-scroll');
+      const balloon = document.createElement('div');
+      
+      if (sender === 'user') {
+        balloon.className = "flex items-start space-x-3.5 max-w-[85%] ml-auto flex-row-reverse space-x-reverse";
+        balloon.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex-shrink-0 flex items-center justify-center text-xs text-slate-700 dark:text-slate-300 font-bold">ME</div>
+          <div class="p-3.5 bg-brand-light text-white rounded-2xl rounded-tr-none text-xs shadow-sm leading-relaxed">
+            ${text}
+          </div>
+        `;
+      } else {
+        balloon.className = "flex items-start space-x-3.5 max-w-[85%]";
+        balloon.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-brand-light flex-shrink-0 flex items-center justify-center text-xs text-white font-bold">AI</div>
+          <div class="p-3.5 bg-white dark:bg-slate-800 rounded-2xl rounded-tl-none border border-slate-200/50 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 shadow-sm leading-relaxed">
+            ${text}
+          </div>
+        `;
+      }
+
+      area.appendChild(balloon);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+      const area = document.getElementById('chat-messages-scroll');
+      const indicator = document.createElement('div');
+      indicator.id = 'chat-typing-indicator';
+      indicator.className = "flex items-start space-x-3.5 max-w-[85%]";
+      indicator.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-brand-light flex-shrink-0 flex items-center justify-center text-xs text-white font-bold">AI</div>
+        <div class="p-3.5 bg-white dark:bg-slate-800 rounded-2xl rounded-tl-none border border-slate-200/50 dark:border-slate-700 text-xs text-slate-400 flex items-center space-x-1">
+          <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+          <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+          <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+        </div>
+      `;
+      area.appendChild(indicator);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('chat-typing-indicator');
+      if (el) el.remove();
+    }
+
+    function getChatbotResponse(query) {
+      const lower = query.toLowerCase();
+
+      // Retrieve state factors to formulate tailored smart chat answers
+      const currScore = scoreTextNumber.textContent;
+
+      if (lower.includes('reduce') || lower.includes('carbon') || lower.includes('footprint')) {
+        return `Your current Ecosphere index score is ${currScore}/100. To reduce your footprint immediately: (1) Minimize daily car commuting or walk short distances; (2) Swap standard lights with energy-saving LED bulbs; (3) Prevent composting organic matter together with plastic trash.`;
+      }
+      if (lower.includes('water') || lower.includes('liters')) {
+        return "An average individual utilizes approximately 150 liters daily. Limit shower times to under 5 minutes and wash full loads in washing machines to conserve thousands of liters each month.";
+      }
+      if (lower.includes('electricity') || lower.includes('energy') || lower.includes('power')) {
+        return "Saving electricity directly correlates with climate relief. Unplug idle phone/laptop chargers (phantom energy load), clean air filters on cooling units to reduce resistance, and wash laundry using cold cycles.";
+      }
+      if (lower.includes('sustainable') || lower.includes('living')) {
+        return "Sustainable living means understanding environmental boundaries. Focus on zero-waste targets, organic local sourcing, clean public transit Commutes, and optimizing home energy loads.";
+      }
+      if (lower.includes('improve') || lower.includes('score')) {
+        return `To advance your current ${currScore}/100 sustainability index: Navigate to the interactive "What-If" simulation tool in the control workspace. Toggle slider percentages to find the fastest way to save carbon emissions this week!`;
+      }
+
+      return "Fascinating query! Sustainable actions scale beautifully when shared with neighbors. Try adjusting your daily commute distance or utility levels to optimize your overall Ecosphere score.";
+    }
+
+    // Custom Interactive Accordion Controller
+    function toggleAccordion(id) {
+      const element = document.getElementById(id);
+      const icon = document.getElementById(`icon-${id}`);
+
+      if (element.classList.contains('hidden')) {
+        element.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+      } else {
+        element.classList.add('hidden');
+        icon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // Smooth Notification Toaster System
+    function showNotification(message, type = 'success') {
+      const center = document.getElementById('notification-center');
+      const box = document.createElement('div');
+      box.className = "p-4 rounded-2xl shadow-xl border text-xs font-semibold flex items-center space-x-3 transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto " +
+                      (type === 'success' ? 'bg-emerald-500 text-white border-emerald-600' :
+                       type === 'warning' ? 'bg-amber-500 text-white border-amber-600' :
+                       type === 'info' ? 'bg-slate-800 text-white border-slate-900' : 'bg-rose-500 text-white border-rose-600');
+
+      let icon = '<i class="fa-solid fa-circle-check"></i>';
+      if (type === 'warning') icon = '<i class="fa-solid fa-triangle-exclamation"></i>';
+      if (type === 'info') icon = '<i class="fa-solid fa-info-circle"></i>';
+
+      box.innerHTML = `
+        <span class="text-lg">${icon}</span>
+        <span class="flex-1">${message}</span>
+      `;
+
+      center.appendChild(box);
+
+      // Trigger animation
+      setTimeout(() => {
+        box.classList.remove('translate-y-2', 'opacity-0');
+      }, 50);
+
+      // Dismiss timer
+      setTimeout(() => {
+        box.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => box.remove(), 300);
+      }, 4000);
+    }
+
+    // Scroll Triggered Animated Numbers
+    function animateCounterOnScroll(elementId, targetVal, suffix = '') {
+      const el = document.getElementById(elementId);
+      let count = 0;
+      const speed = Math.ceil(targetVal / 120);
+
+      const updateCounter = () => {
+        count += speed;
+        if (count >= targetVal) {
+          el.textContent = targetVal.toLocaleString() + suffix;
+        } else {
+          el.textContent = count.toLocaleString() + suffix;
+          requestAnimationFrame(updateCounter);
+        }
+      };
+
+      // Set up simple intersection observer
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          updateCounter();
+          observer.disconnect();
+        }
+      }, { threshold: 0.1 });
+
+      observer.observe(el);
+    }
+  </script>
+</body>
+</html>
